@@ -58,7 +58,7 @@ export async function requestModel(config, tools, messages, signal, maxTokens = 
       ...(config.apiKey ? { Authorization: "Bearer " + config.apiKey } : {}),
     },
     body: JSON.stringify({ model: config.model, messages, tools, tool_choice: "auto",
-      stream: true, [limitKey]: maxTokens, ...reasoning }),
+      stream: config.provider !== "gemini", [limitKey]: maxTokens, ...reasoning }),
   }).catch(error => {
     if (signal?.aborted) throw error;
     throw new ModelRequestError("无法访问模型端点。请检查地址、网络和浏览器跨域支持。", "connection");

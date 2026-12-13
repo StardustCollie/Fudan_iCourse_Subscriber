@@ -267,7 +267,7 @@ export async function makeAgentUI(app) {
       try {
         const value = formConfig(this.form);
         if (!ready(value)) throw new ModelRequestError("请先填写端点和模型。", "configuration");
-        await testConnection(value, spec, AbortSignal.timeout(60000));
+        await testConnection(value, spec, AbortSignal.timeout(value.provider === "gemini" ? 120000 : 60000));
         this.settingsNote = "连接成功，模型已完成一次工具调用并收到返回结果。";
       } catch (error) {
         if (!(error instanceof ModelRequestError) && error.name !== "TimeoutError") throw error;
